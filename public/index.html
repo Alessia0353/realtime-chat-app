@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relay Chat</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- login / sign up -->
+  <section id="auth" class="auth" hidden>
+    <div class="auth-card">
+      <div class="brand"><span class="brand-mark">R</span> Relay</div>
+      <p class="auth-sub">Real-time chat with your friends.</p>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" data-mode="login" role="tab">Log in</button>
+        <button type="button" class="tab" data-mode="register" role="tab">Sign up</button>
+      </div>
+      <form id="auth-form" autocomplete="on">
+        <label>Username <input name="username" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" autocomplete="username"></label>
+        <label class="register-only" hidden>Display name <input name="displayName" maxlength="40" placeholder="Optional"></label>
+        <label>Password <input name="password" type="password" required minlength="6" autocomplete="current-password"></label>
+        <p id="auth-error" class="form-error" role="alert"></p>
+        <button type="submit" class="btn primary wide" id="auth-submit">Log in</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- the app -->
+  <main id="app" class="app" hidden>
+    <aside class="sidebar">
+      <header class="me">
+        <div id="me-avatar" class="avatar"></div>
+        <div class="me-text">
+          <div id="me-name" class="me-name"></div>
+          <div id="me-username" class="muted small"></div>
+        </div>
+        <button id="logout" class="icon-btn" title="Log out" aria-label="Log out">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M10 17v-3H3v-4h7V7l5 5-5 5zm9 2V5h-6V3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6v-2h6z"/></svg>
+        </button>
+      </header>
+
+      <form id="add-friend" class="add-friend">
+        <input name="username" placeholder="Add a friend by username" autocomplete="off" required>
+        <button class="btn primary" type="submit">Add</button>
+      </form>
+      <p id="add-friend-msg" class="small add-friend-msg" role="status"></p>
+
+      <section id="requests" class="requests" hidden>
+        <h3 class="section-title">Friend requests</h3>
+        <ul id="incoming" class="request-list"></ul>
+        <ul id="outgoing" class="request-list"></ul>
+      </section>
+
+      <h3 class="section-title">Chats</h3>
+      <ul id="friend-list" class="friend-list"></ul>
+      <p id="no-friends" class="muted small empty-hint" hidden>No friends yet. Add someone by their username above.</p>
+    </aside>
+
+    <section class="chat" id="chat">
+      <div id="chat-empty" class="chat-empty">
+        <div class="brand-mark big">R</div>
+        <p>Select a friend to start chatting.</p>
+      </div>
+
+      <div id="chat-view" class="chat-view" hidden>
+        <header class="chat-header">
+          <button id="back" class="icon-btn back" aria-label="Back">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>
+          </button>
+          <div id="chat-avatar" class="avatar"></div>
+          <div>
+            <div id="chat-name" class="chat-name"></div>
+            <div id="chat-status" class="chat-status"></div>
+          </div>
+          <button id="remove-friend" class="icon-btn danger-hover" title="Remove friend" aria-label="Remove friend">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M14 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM2 20c0-3.3 3.6-6 8-6s8 2.7 8 6v1H2zm15-11h6v2h-6z"/></svg>
+          </button>
+        </header>
+
+        <div id="messages" class="messages" aria-live="polite">
+          <button id="load-older" class="btn ghost small load-older" hidden>Load earlier messages</button>
+          <div id="message-list"></div>
+        </div>
+
+        <div id="typing" class="typing" hidden><span class="dots"><i></i><i></i><i></i></span><span id="typing-text"></span></div>
+
+        <form id="composer" class="composer">
+          <textarea id="composer-input" rows="1" maxlength="2000" placeholder="Write a message..." autocomplete="off"></textarea>
+          <button class="send" type="submit" aria-label="Send">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M3 20.5V14l9-2-9-2V3.5L22 12z"/></svg>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="banner" class="banner" hidden>Reconnecting...</div>
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
